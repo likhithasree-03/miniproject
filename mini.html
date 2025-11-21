@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EditKaro — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; }
+body {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,#0a0e1a 0%, #1a1f35 50%, #0f1420 100%);
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  padding: 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.bg-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  background: radial-gradient(circle, rgba(124,58,237,0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 20s infinite ease-in-out;
+  opacity: 0.3;
+}
+
+.particle:nth-child(1) { width: 80px; height: 80px; top: 10%; left: 20%; animation-delay: 0s; }
+.particle:nth-child(2) { width: 60px; height: 60px; top: 60%; left: 80%; animation-delay: 4s; }
+.particle:nth-child(3) { width: 100px; height: 100px; top: 80%; left: 10%; animation-delay: 8s; }
+.particle:nth-child(4) { width: 70px; height: 70px; top: 30%; right: 15%; animation-delay: 12s; }
+.particle:nth-child(5) { width: 90px; height: 90px; top: 50%; left: 50%; animation-delay: 16s; }
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+  25% { transform: translate(30px, -30px) scale(1.1); opacity: 0.5; }
+  50% { transform: translate(-20px, 40px) scale(0.9); opacity: 0.4; }
+  75% { transform: translate(40px, 20px) scale(1.05); opacity: 0.6; }
+}
+
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: 80px; 
+  background: rgba(10,14,26,0.85);
+  backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow: 0 8px 32px rgba(124,58,237,0.15);
+  z-index: 1200;
+  border-bottom: 1px solid rgba(124,58,237,0.2);
+  animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.nav-inner { 
+  width: 94%; max-width: 1300px; margin: 0 auto; height: 100%; 
+  display:flex; align-items:center; justify-content:center; padding: 0 12px; 
+}
+
+.nav-logo { 
+  font-weight: 800; font-size: 32px; 
+  background: linear-gradient(135deg,#7c3aed 0%,#2563eb 50%,#06b6d4 100%);
+  -webkit-background-clip: text; 
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  animation: glow 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(124,58,237,0.5));
+}
+
+@keyframes glow {
+  0%, 100% { filter: drop-shadow(0 0 20px rgba(124,58,237,0.5)); }
+  50% { filter: drop-shadow(0 0 30px rgba(37,99,235,0.8)); }
+}
+
+.portfolio-container {
+  max-width: 1400px;
+  margin: 120px auto 40px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.portfolio-header {
+  text-align: center;
+  margin-bottom: 60px;
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.main-title {
+  font-size: 56px;
+  font-weight: 800;
+  background: linear-gradient(135deg,#7c3aed 0%,#2563eb 50%,#06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  position: relative;
+  display: inline-block;
+  animation: titleSlide 1.2s ease-out;
+}
+
+@keyframes titleSlide {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.main-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #7c3aed, #2563eb, transparent);
+  animation: lineExpand 1.5s ease-out;
+}
+
+@keyframes lineExpand {
+  from { width: 0; }
+  to { width: 200px; }
+}
+
+.subtitle {
+  font-size: 18px;
+  color: #94a3b8;
+  max-width: 700px;
+  margin: 0 auto;
+  animation: fadeIn 1.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 50px;
+  justify-content: center;
+  padding: 25px;
+  background: rgba(26,31,53,0.6);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  box-shadow: 0 12px 40px rgba(124,58,237,0.2);
+  border: 1px solid rgba(124,58,237,0.2);
+  animation: fadeInUp 1.2s ease-out 0.3s backwards;
+}
+
+.filter-btn {
+  border-radius: 999px;
+  padding: 13px 26px;
+  border: 2px solid rgba(124,58,237,0.3);
+  background: rgba(26,31,53,0.8);
+  color: #e2e8f0;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all .35s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.filter-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(124,58,237,0.4);
+  transform: translate(-50%, -50%);
+  transition: width .5s, height .5s;
+}
+
+.filter-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.filter-btn:hover {
+  transform: translateY(-4px);
+  border-color: #7c3aed;
+  box-shadow: 0 12px 30px rgba(124,58,237,0.4);
+  color: #fff;
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg,#7c3aed,#2563eb);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 12px 35px rgba(124,58,237,0.5);
+  transform: translateY(-3px);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+  perspective: 1000px;
+}
+
+.portfolio-card {
+  background: rgba(26,31,53,0.6);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+  overflow: hidden;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all .4s cubic-bezier(0.4, 0, 0.2, 1);
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: 1px solid rgba(124,58,237,0.2);
+  animation: cardFadeIn 0.6s ease-out backwards;
+  transform-style: preserve-3d;
+}
+
+.portfolio-card:nth-child(1) { animation-delay: 0.1s; }
+.portfolio-card:nth-child(2) { animation-delay: 0.2s; }
+.portfolio-card:nth-child(3) { animation-delay: 0.3s; }
+.portfolio-card:nth-child(4) { animation-delay: 0.4s; }
+.portfolio-card:nth-child(5) { animation-delay: 0.5s; }
+.portfolio-card:nth-child(6) { animation-delay: 0.6s; }
+.portfolio-card:nth-child(7) { animation-delay: 0.7s; }
+.portfolio-card:nth-child(8) { animation-delay: 0.8s; }
+.portfolio-card:nth-child(9) { animation-delay: 0.9s; }
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(40px) rotateX(10deg); }
+  to { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+
+.portfolio-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(124,58,237,0.3), transparent);
+  transition: left .7s;
+  z-index: 1;
+}
+
+.portfolio-card:hover::before {
+  left: 100%;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-15px) scale(1.03);
+  box-shadow: 0 35px 80px rgba(124,58,237,0.4), 0 0 50px rgba(37,99,235,0.3);
+  border-color: #7c3aed;
+}
+
+.portfolio-card.hidden {
+  display: none;
+}
+
+.card-image-container {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.card-image-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(10,14,26,0.8) 100%);
+  opacity: 0;
+  transition: opacity .4s;
+}
+
+.portfolio-card:hover .card-image-container::after {
+  opacity: 1;
+}
+
+.portfolio-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease, filter .4s;
+  filter: brightness(0.9);
+}
+
+.portfolio-card:hover img {
+  transform: scale(1.15) rotate(2deg);
+  filter: brightness(1.1);
+}
+
+.play-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  width: 80px;
+  height: 80px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all .4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  z-index: 2;
+}
+
+.portfolio-card:hover .play-overlay {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 10px 40px rgba(124,58,237,0.4); }
+  50% { box-shadow: 0 10px 60px rgba(37,99,235,0.6); }
+}
+
+.play-overlay svg {
+  width: 32px;
+  height: 32px;
+  fill: #2563eb;
+  margin-left: 4px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.category-badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: linear-gradient(135deg, rgba(124,58,237,0.95), rgba(37,99,235,0.95));
+  color: white;
+  padding: 8px 18px;
+  border-radius: 25px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  z-index: 2;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.portfolio-info {
+  padding: 28px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+.portfolio-title {
+  font-size: 24px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #a78bfa, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+  transition: all .3s;
+}
+
+.portfolio-card:hover .portfolio-title {
+  transform: translateX(5px);
+  filter: drop-shadow(0 0 10px rgba(124,58,237,0.5));
+}
+
+.portfolio-desc {
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.7;
+  flex: 1;
+  transition: color .3s;
+}
+
+.portfolio-card:hover .portfolio-desc {
+  color: #e2e8f0;
+}
+
+.view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: #a78bfa;
+  font-weight: 600;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all .4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.portfolio-card:hover .view-link {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.view-link svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  transition: transform .3s;
+}
+
+.view-link:hover svg {
+  transform: translateX(5px);
+}
+
+.gradient-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+  animation: orbFloat 15s infinite ease-in-out;
+}
+
+.orb-1 {
+  width: 500px;
+  height: 500px;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  top: -200px;
+  left: -200px;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, #2563eb, #06b6d4);
+  bottom: -150px;
+  right: -150px;
+  animation-delay: 3s;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(50px, -80px) scale(1.1); }
+  66% { transform: translate(-30px, 50px) scale(0.9); }
+}
+
+@media(max-width: 768px) {
+  .main-title { font-size: 40px; }
+  .portfolio-grid { grid-template-columns: 1fr; gap: 30px; }
+  .filters { gap: 10px; padding: 20px; }
+  .filter-btn { padding: 11px 20px; font-size: 14px; }
+  .portfolio-container { margin-top: 100px; }
+  .nav-logo { font-size: 26px; }
+  .card-image-container { height: 200px; }
+  .particle { display: none; }
+}
+
+@media(max-width: 480px) {
+  .main-title { font-size: 32px; }
+  .card-image-container { height: 180px; }
+  .portfolio-info { padding: 22px; }
+  .portfolio-title { font-size: 20px; }
+}
+
+html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+  <div class="bg-particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <div class="gradient-orb orb-1"></div>
+  <div class="gradient-orb orb-2"></div>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">EditKaro</div>
+    </div>
+  </nav>
+
+  <div class="portfolio-container">
+    <div class="portfolio-header">
+      <h1 class="main-title">Our Creative Portfolio</h1>
+      <p class="subtitle">Explore our diverse range of video editing projects across multiple categories. Click any project to view it on YouTube.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All Projects</button>
+      <button class="filter-btn" data-filter="short">Short-Form</button>
+      <button class="filter-btn" data-filter="long">Long-Form</button>
+      <button class="filter-btn" data-filter="gaming">Gaming</button>
+      <button class="filter-btn" data-filter="football">Football</button>
+      <button class="filter-btn" data-filter="ecom">E-Commerce</button>
+      <button class="filter-btn" data-filter="doc">Documentary</button>
+      <button class="filter-btn" data-filter="grade">Color Grading</button>
+      <button class="filter-btn" data-filter="anime">Anime</button>
+      <button class="filter-btn" data-filter="ads">Advertisements</button>
+    </div>
+
+    <div class="portfolio-grid">
+      <a class="portfolio-card" href="https://www.youtube.com/watch?v=5O0YDHiosD0" target="_blank" rel="noopener" data-category="short">
+        <div class="card-image-container">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Short-form video editing">
+          <div class="play-overlay">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </div>
+          <span class="category-badge">Short-Form</span>
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-title">Short-Form Videos</div>
+          <div class="portfolio-desc">Quick, viral-ready cuts for Reels, Shorts, and TikTok. Dynamic, energetic, always scroll-stopping.</div>
+          <span class="view-link">Watch Project <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+
+      <a class="portfolio-card" href="https://www.youtube.com/watch?v=5O0YDHiosD0" target="_blank" rel="noopener" data-category="long">
+        <div class="card-image-container">
+          <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80" alt="Long-form video content">
+          <div class="play-overlay">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </div>
+          <span class="category-badge">Long-Form</span>
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-title">Long-Form Videos</div>
+          <div class="portfolio-desc">Engaging storytelling, vlogs, interviews and more—crafted for retention, not boredom.</div>
+          <span class="view-link">Watch Project <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+
+      <a class="portfolio-card" href="https://www.youtube.com/watch?v=5O0YDHiosD0" target="_blank" rel="noopener" data-category="gaming">
+        <div class="card-image-container">
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=600&q=80" alt="Gaming video edits">
+          <div class="play-overlay">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </div>
+          <span class="category-badge">Gaming</span>
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-title">Gaming Edits</div>
+          <div class="portfolio-desc">High-energy highlight reels, funny moments, and esports montages for creators.</div>
+          <span class="view-link">Watch Project <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+
+      <a class="portfolio-card" href="https://www.youtube.com/watch?v=5O0YDHiosD0" target="_blank" rel="noopener" data-category="football">
+        <div class="card-image-container">
+          <img src="https://www.shutterstock.com/image-photo/football-world-championship-soccer-player-600nw-2253076431.jpg" alt="Football video highlights">
+          <div class="play-overlay">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </div>
+          <span class="category-badge">Football</span>
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-title">Football Edits</div>
+          <div class="portfolio-desc">Match highlights, goal montages, and player spotlights tuned for fans and pros alike.</div>
+          <span class="view-link">Watch Project <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+
+      <a class="portfolio-card" href="https://www.youtube.com/watch?v=5O0YDHiosD0" target="_blank" rel="noopener" data-category="ecom">
+        <div class="card-image-container">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=600&q=80" alt="E-commerce advertising">
+          <div class="play-overlay">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </div>
+          <span class="category-badge">E-Commerce</span>
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-title">E-Commerce Ads</div>
+          <div class="portfolio-desc">Conversion-focused ads to make your products stand out—clear, enticing, and mobile-first.</div>
+          <span class="view-link">Watch Project <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+
+      <a class="portfolio-card" href="https://www.youtube.com/watch?v=5O0YDHiosD0" target="_blank" rel="noopener" data-category="doc">
+        <div class="card-image-container">
+          <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=600&q=80" alt="Documentary style videos">
+          <div class="play-overlay">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </div>
+          <span class="category-badge">Documentary</span>
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-title">Documentary Style</div>
+          <div class="portfolio-desc">Stories that move—emotional, cinematic cuts and real-life storytelling.</div>
+          <span class="view-link">Watch Project <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+
+      <a class="portfolio-card" href="https://www.youtube.com/watch?v=5O0YDHiosD0" target="_blank" rel="noopener" data-category="grade">
+        <div class="card-image-container">
+          <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=600&q=80" alt="Color grading showcase">
+          <div class="play-overlay">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </div>
+          <span class="category-badge">Color Grade</span>
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-title">Color Grading</div>
+          <div class="portfolio-desc">See mood shifts and cinematic style in our before-and-after color workflow.</div>
+          <span class="view-link">Watch Project <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+
+      <a class="portfolio-card" href="https://www.youtube.com/watch?v=5O0YDHiosD0" target="_blank" rel="noopener" data-category="anime">
+        <div class="card-image-container">
+          <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80" alt="Anime video edits">
+          <div class="play-overlay">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </div>
+          <span class="category-badge">Anime</span>
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-title">Anime Edits</div>
+          <div class="portfolio-desc">Creative AMVs, remix sequences, and stylized animation cuts for fans.</div>
+          <span class="view-link">Watch Project <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+
+      <a class="portfolio-card" href="https://www.youtube.com/watch?v=5O0YDHiosD0" target="_blank" rel="noopener" data-category="ads">
+        <div class="card-image-container">
+          <img src="https://images.unsplash.com/photo-1454023492550-5696f8ff10e1?auto=format&fit=crop&w=600&q=80" alt="Advertisement videos">
+          <div class="play-overlay">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5z"/></svg>
+          </div>
+          <span class="category-badge">Advertisements</span>
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-title">Advertisements</div>
+          <div class="portfolio-desc">Attention-grabbing motion and clarity for digital brands and product launches.</div>
+          <span class="view-link">Watch Project <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      portfolioCards.forEach(card => {
+        const category = card.dataset.category;
+        
+        if (filter === 'all' || filter === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+});
+  </script>
+</body>
+</html>
